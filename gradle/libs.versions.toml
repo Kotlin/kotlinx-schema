@@ -1,5 +1,5 @@
 [versions]
-dokka = "2.2.0"
+dokka = "2.3.0"
 jackson = "2.18.5" # pin it
 junit = "6.1.3"
 junit-pioneer = "2.3.0"
