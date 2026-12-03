@@ -92,37 +92,41 @@ internal abstract class KspTask : DefaultTask() {
                 "languageVersion=${config.languageVersion}, apiVersion=${config.apiVersion}",
         )
 
-        // Configure KSP2
+        // Configure KSP2 through its builder, not the KSPJvmConfig constructor: the constructor's
+        // parameter list is not stable between KSP releases (2.3.10 replaced `incrementalLog: Boolean`
+        // with `incrementalContextLoggingOptions`), while the builder only gains new optional setters.
         val kspConfig =
-            KSPJvmConfig(
-                moduleName = moduleName.get(),
-                sourceRoots = sourceRoots.files.toList(),
-                commonSourceRoots = emptyList(),
-                javaSourceRoots = emptyList(),
-                libraries = classpath.files.toList(),
-                outputBaseDir = outputDir.parentFile,
-                kotlinOutputDir = kotlinOutputDir,
-                javaOutputDir = javaOutputDir,
-                classOutputDir = classOutputDir,
-                resourceOutputDir = resourceOutputDir,
-                projectBaseDir = projectBaseDir.get().asFile,
-                cachesDir = cachesDir,
-                jdkHome = File(System.getProperty("java.home")),
-                jvmTarget = config.jvmTarget,
-                jvmDefaultMode = "all-compatibility",
-                languageVersion = config.languageVersion,
-                apiVersion = config.apiVersion,
-                processorOptions = processorOptions.get(),
-                incremental = false,
-                incrementalLog = false,
-                modifiedSources = mutableListOf(),
-                removedSources = mutableListOf(),
-                changedClasses = mutableListOf(),
-                friends = emptyList(),
-                allWarningsAsErrors = config.allWarningsAsErrors,
-                mapAnnotationArgumentsInJava = true,
-                experimentalPsiResolution = false,
-            )
+            KSPJvmConfig
+                .Builder()
+                .apply {
+                    moduleName = this@KspTask.moduleName.get()
+                    sourceRoots = this@KspTask.sourceRoots.files.toList()
+                    commonSourceRoots = emptyList()
+                    javaSourceRoots = emptyList()
+                    libraries = classpath.files.toList()
+                    outputBaseDir = outputDir.parentFile
+                    this.kotlinOutputDir = kotlinOutputDir
+                    this.javaOutputDir = javaOutputDir
+                    this.classOutputDir = classOutputDir
+                    this.resourceOutputDir = resourceOutputDir
+                    projectBaseDir = this@KspTask.projectBaseDir.get().asFile
+                    this.cachesDir = cachesDir
+                    jdkHome = File(System.getProperty("java.home"))
+                    jvmTarget = config.jvmTarget
+                    jvmDefaultMode = "all-compatibility"
+                    languageVersion = config.languageVersion
+                    apiVersion = config.apiVersion
+                    processorOptions = this@KspTask.processorOptions.get()
+                    incremental = false
+                    incrementalLog = false
+                    modifiedSources = emptyList()
+                    removedSources = emptyList()
+                    changedClasses = emptyList()
+                    friends = emptyList()
+                    allWarningsAsErrors = config.allWarningsAsErrors
+                    mapAnnotationArgumentsInJava = true
+                    experimentalPsiResolution = false
+                }.build()
 
         // Execute KSP
         val kspLogger = GradleKspLogger(logger)
