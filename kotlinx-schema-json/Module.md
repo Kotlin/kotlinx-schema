@@ -4,7 +4,7 @@ Type-safe JSON Schema models and DSL compliant with [JSON Schema Draft 2020-12](
 
 Provides Kotlin models for programmatic JSON Schema construction with full kotlinx-serialization support.
 
-**Platform Support:** Multiplatform (Common, JVM, JS, Native, Wasm) • Kotlin 2.2+ • Requires kotlinx-serialization-json
+**Platform Support:** Multiplatform (Common, JVM, JS, Native, Wasm) • Kotlin 2.4+ • Requires kotlinx-serialization-json
 
 ## Key Classes
 

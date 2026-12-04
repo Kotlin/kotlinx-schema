@@ -5,7 +5,7 @@ Core abstractions and intermediate representation (IR) for schema generation.
 Provides the foundational architecture unifying KSP, Reflection, and Serialization introspection strategies 
 through a common [TypeGraph][kotlinx.schema.generator.core.ir.TypeGraph] IR.
 
-**Platform Support:** Multiplatform IR models (Common) • JVM reflection introspection • Kotlin 2.2+
+**Platform Support:** Multiplatform IR models (Common) • JVM reflection introspection • Kotlin 2.4+
 
 ## Key Components
 

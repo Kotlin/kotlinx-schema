@@ -14,9 +14,7 @@ plugins {
 kotlin {
 
     @OptIn(ExperimentalAbiValidation::class)
-    abiValidation {
-        enabled = true
-    }
+    abiValidation()
 
     compilerOptions {
         allWarningsAsErrors = true

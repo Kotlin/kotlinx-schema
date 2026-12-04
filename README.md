@@ -739,9 +739,9 @@ data class Product(
 )
 ```
 
-**Tip**: With the recommended compiler flag `-Xannotation-default-target=param-property`, a bare `@Description` on a
-primary constructor parameter also applies to the property. If you do not enable the flag, use `@param:Description` for
-constructor-declared properties.
+**Tip**: Since Kotlin 2.4, a bare `@Description` on a primary constructor parameter also applies to the property. With an
+older language version, enable the compiler flag `-Xannotation-default-target=param-property` for the same behavior, or
+use `@param:Description` for constructor-declared properties.
 
 ## Function calling schema generation for LLMs
 
@@ -1432,11 +1432,11 @@ For build instructions, development setup, and contribution guidelines, see [CON
 
 ## Requirements
 
-- Kotlin 2.2+
+- Kotlin 2.4+
 - KSP 2 (applied automatically when using the Gradle plugin)
 - _kotlinx-serialization-json_ for JsonObject support
 
-Tip: If you use `@Description` on primary constructor parameters, enable
+Tip: If you use `@Description` on primary constructor parameters with a language version older than 2.4, enable
 `-Xannotation-default-target=param-property` in Kotlin compiler options so the description applies to the backing
 property.
 

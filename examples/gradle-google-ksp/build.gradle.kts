@@ -7,10 +7,6 @@ plugins {
 val kotlinxSchemaVersion = project.properties["kotlinxSchemaVersion"]
 
 kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xannotation-default-target=param-property")
-    }
-
     jvm()
 
     js {

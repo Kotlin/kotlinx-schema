@@ -75,7 +75,7 @@ KSP-side: `SchemaExtensionProcessor` is the entry point; per-function-location s
 
 - `allWarningsAsErrors = true` + `extraWarnings = true` on KMP modules (`buildSrc/.../kotlin-multiplatform-convention.gradle.kts`) — compiler warnings break the build.
 - **Multi-dollar raw strings**: use `$$"""…"""` (or `${'$'}id` inline) for JSON Schema literals containing `$id`, `$ref`, `$defs`, `$schema`. Kotlin interpolation otherwise consumes them.
-- `@Description` on primary constructor params requires `-Xannotation-default-target=param-property`.
+- `@Description` on primary constructor params also applies to the property by default since language version 2.4. Modules pinned to an older `languageVersion` (`gradle-plugin-integration-tests`) still need `-Xannotation-default-target=param-property`.
 - `api/<module>.api` is the public ABI snapshot — run `./gradlew updateKotlinAbi` after API changes and commit the diff.
 - Each module needs `Module.md` for Dokka (starts with `# Module <module-name>`; package docs `# Package <package.name>`; subsections level 2+).
 
