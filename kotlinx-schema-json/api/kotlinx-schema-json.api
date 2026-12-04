@@ -1233,7 +1233,6 @@ public abstract interface class kotlinx/schema/json/NumericConstraints {
 }
 
 public final class kotlinx/schema/json/NumericPropertyBuilder {
-	public fun <init> ()V
 	public final fun build ()Lkotlinx/schema/json/NumericPropertyDefinition;
 	public final fun getConstValue ()Ljava/lang/Object;
 	public final fun getDefault ()Ljava/lang/Object;
