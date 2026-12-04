@@ -33,7 +33,9 @@ gradlePlugin {
 }
 
 dependencies {
-    implementation(libs.kotlin.gradle.plugin)
+    // Provided by the consumer's build. Don't leak our KGP version onto their plugin
+    // classpath: two KGP versions there break applying the Kotlin plugin.
+    compileOnly(libs.kotlin.gradle.plugin)
 
     // KSP2 API for programmatic invocation
     implementation(libs.ksp.symbol.processing.api)
@@ -43,6 +45,7 @@ dependencies {
     testRuntimeOnly(project(":kotlinx-schema-ksp"))
     testRuntimeOnly(project(":kotlinx-schema-annotations"))
     testImplementation(gradleTestKit())
+    testImplementation(libs.kotlin.gradle.plugin)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.junit.jupiter.params)
     testImplementation(libs.mockk)
