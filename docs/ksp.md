@@ -48,9 +48,14 @@ kotlin {
     sourceSets.commonMain.kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
 }
 
-// Ensure KSP runs before compilation
-tasks.withType<org.jetbrains.kotlin.gradle.dsl.KotlinCompile<*>>().all {
-    if (name != "kspCommonMainKotlinMetadata") dependsOn("kspCommonMainKotlinMetadata")
+// Run the common KSP task before everything that reads commonMain sources:
+// Kotlin compilations and the other KSP tasks (KSP 2.3.11+ runs them even without processors)
+tasks.configureEach {
+    if (name != "kspCommonMainKotlinMetadata" &&
+        (name.startsWith("ksp") || this is org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>)
+    ) {
+        dependsOn("kspCommonMainKotlinMetadata")
+    }
 }
 
 ksp {

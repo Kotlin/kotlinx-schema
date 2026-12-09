@@ -2,7 +2,7 @@
 
 Core annotations for marking classes and functions for schema generation.
 
-**Platform Support:** Multiplatform (Common, JVM, JS, Native, Wasm) • Kotlin 2.2+
+**Platform Support:** Multiplatform (Common, JVM, JS, Native, Wasm) • Kotlin 2.4+
 
 ## Annotations
 

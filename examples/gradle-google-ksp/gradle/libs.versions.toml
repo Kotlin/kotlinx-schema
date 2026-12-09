@@ -1,9 +1,9 @@
 [versions]
 koog = "0.7.3"
-kotest = "6.2.6"
-kotlin = "2.3.21"
-kotlinxSerialization = "1.11.0"
-ksp = "2.3.9"
+kotest = "6.2.7"
+kotlin = "2.4.21"
+kotlinxSerialization = "1.13.0"
+ksp = "2.3.14"
 ktor = "3.4.1"
 mcp = "0.11.0"
 slf4j = "2.0.20"

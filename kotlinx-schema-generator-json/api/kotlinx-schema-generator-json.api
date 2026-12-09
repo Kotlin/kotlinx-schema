@@ -37,6 +37,7 @@ public final class kotlinx/schema/generator/json/JsonSchemaConfig$Companion {
 public abstract interface class kotlinx/schema/generator/json/JsonSchemaGenerator : kotlinx/schema/generator/core/SchemaGenerator {
 	public synthetic fun encodeToString (Ljava/lang/Object;)Ljava/lang/String;
 	public fun encodeToString (Lkotlinx/serialization/json/JsonObject;)Ljava/lang/String;
+	public synthetic fun generateSchema (Ljava/lang/Object;)Ljava/lang/Object;
 	public abstract fun generateSchema (Ljava/lang/Object;)Lkotlinx/serialization/json/JsonObject;
 	public fun generateSchemaString (Ljava/lang/Object;)Ljava/lang/String;
 }

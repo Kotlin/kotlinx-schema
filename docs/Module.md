@@ -2,7 +2,7 @@
 
 The `Kotlinx-Schema` library provides a powerful, multi-platform framework for generating JSON schemas and LLM function calling schemas directly from Kotlin classes and functions.
 
-**Platform Support:** Multiplatform (Common, JVM, JS, Native, Wasm) • Kotlin 2.2+
+**Platform Support:** Multiplatform (Common, JVM, JS, Native, Wasm) • Kotlin 2.4+
 
 ## Key Features
 

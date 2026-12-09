@@ -6,7 +6,7 @@ Gradle plugin for seamless kotlinx-schema-ksp integration.
 
 Automates KSP configuration and source set wiring for JSON Schema generation in Kotlin projects.
 
-**Platform Support:** JVM and Multiplatform projects (Common, JVM, JS, Native, Wasm) • Gradle 7.6+ • Kotlin 2.2+
+**Platform Support:** JVM and Multiplatform projects (Common, JVM, JS, Native, Wasm) • Gradle 7.6+ • Kotlin 2.4+
 
 ## Features
 

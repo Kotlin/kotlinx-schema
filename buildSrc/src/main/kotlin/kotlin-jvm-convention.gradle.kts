@@ -9,9 +9,7 @@ plugins {
 kotlin {
 
     @OptIn(ExperimentalAbiValidation::class)
-    abiValidation {
-        enabled = true
-    }
+    abiValidation()
 
     jvmToolchain(17)
 

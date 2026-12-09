@@ -3,12 +3,6 @@ plugins {
     alias(libs.plugins.google.ksp)
 }
 
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xannotation-default-target=param-property")
-    }
-}
-
 dependencies {
     implementation(project(":kotlinx-schema-annotations"))
     implementation(libs.kotlinx.serialization.json)

@@ -15,11 +15,8 @@ kotlinxSchema {
 
 kotlin {
     compilerOptions {
-        languageVersion = KotlinVersion.KOTLIN_2_1
-        freeCompilerArgs.addAll(
-            "-Xannotation-default-target=param-property",
-            "-Xmulti-dollar-interpolation",
-        )
+        languageVersion = KotlinVersion.KOTLIN_2_2
+        freeCompilerArgs.add("-Xannotation-default-target=param-property")
     }
 }
 
