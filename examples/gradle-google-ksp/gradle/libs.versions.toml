@@ -1,6 +1,6 @@
 [versions]
 koog = "0.7.3"
-kotest = "6.2.7"
+kotest = "6.3.0"
 kotlin = "2.4.21"
 kotlinxSerialization = "1.13.0"
 ksp = "2.3.14"
